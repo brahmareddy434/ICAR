@@ -1,0 +1,56 @@
+version: '3.9'
+
+services:
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: drupal_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+    networks:
+      - drupal
+
+  php:
+    build:
+      context: ./docker/php
+    container_name: drupal_php
+    restart: unless-stopped
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - drupal
+
+  postgres:
+    image: postgres:16
+    container_name: drupal_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: drupal
+      POSTGRES_USER: drupalUser1
+      POSTGRES_PASSWORD: drupalUsduiU982
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - drupal
+
+  redis:
+    image: redis:7-alpine
+    container_name: drupal_redis
+    restart: unless-stopped
+    networks:
+      - drupal
+
+volumes:
+  pgdata:
+
+networks:
+  drupal:

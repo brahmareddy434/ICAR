@@ -1,0 +1,1 @@
+window.drupalTranslations = {"strings":{"":{"Open":"Open","Error message":"Error message","Warning message":"Warning message","Status message":"Status message"}},"pluralFormula":{"1":0,"default":1}};
